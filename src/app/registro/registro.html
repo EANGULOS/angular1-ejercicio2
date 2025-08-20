@@ -1,0 +1,65 @@
+<form class="card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h1>Registro</h1>
+
+  <!-- NOMBRE -->
+  <div class="field">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre" />
+    @if (nombre.invalid && (nombre.dirty || nombre.touched)) {
+      <small class="error" *ngIf="false"></small> <!-- evita parpadeos en SSR -->
+      @if (nombre.errors?.['required']) {
+        <small class="error">El nombre es requerido.</small>
+      }
+      @if (nombre.errors?.['minlength']) {
+        <small class="error">Mínimo {{ nombre.errors?.['minlength']?.requiredLength }} caracteres.</small>
+      }
+    }
+  </div>
+
+  <!-- APELLIDO -->
+  <div class="field">
+    <label for="apellido">Apellido</label>
+    <input id="apellido" type="text" formControlName="apellido" placeholder="Tu apellido" />
+    @if (apellido.invalid && (apellido.dirty || apellido.touched)) {
+      @if (apellido.errors?.['required']) {
+        <small class="error">El apellido es requerido.</small>
+      }
+      @if (apellido.errors?.['minlength']) {
+        <small class="error">Mínimo {{ apellido.errors?.['minlength']?.requiredLength }} caracteres.</small>
+      }
+    }
+  </div>
+
+  <!-- EMAIL -->
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="tucorreo@dominio.com" />
+    @if (email.invalid && (email.dirty || email.touched)) {
+      @if (email.errors?.['required']) {
+        <small class="error">El email es requerido.</small>
+      }
+      @if (email.errors?.['email']) {
+        <small class="error">Formato de email no válido.</small>
+      }
+    }
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="field">
+    <label for="password">Contraseña</label>
+    <input id="password" type="password" formControlName="password" placeholder="Mínimo 6 caracteres" />
+    @if (password.invalid && (password.dirty || password.touched)) {
+      @if (password.errors?.['required']) {
+        <small class="error">La contraseña es requerida.</small>
+      }
+      @if (password.errors?.['minlength']) {
+        <small class="error">Mínimo {{ password.errors?.['minlength']?.requiredLength }} caracteres.</small>
+      }
+    }
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Crear cuenta</button>
+
+  
+</form>
+
